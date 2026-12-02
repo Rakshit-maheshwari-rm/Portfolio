@@ -8,12 +8,15 @@ function Navbar() {
         const sections = ["home", "about", "education", "experience", "skills", "projects", "contact"];
 
         const handleScroll = () => {
-            const scrollPos = window.scrollY + 180;
+            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 50) {
+                setActiveSection("contact");
+                return;
+            }
             for (let i = sections.length - 1; i >= 0; i--) {
                 const el = document.getElementById(sections[i]);
                 if (el) {
-                    const top = el.offsetTop;
-                    if (scrollPos >= top) {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top <= 180) {
                         setActiveSection(sections[i]);
                         break;
                     }
