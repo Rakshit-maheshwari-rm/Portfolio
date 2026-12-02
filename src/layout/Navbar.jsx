@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { motion } from "motion/react";
 
 function Navbar() {
     const [activeSection, setActiveSection] = useState("home");
@@ -57,10 +58,17 @@ function Navbar() {
                         {navItems.map((item) => (
                             <li className="nav-item" key={item.id}>
                                 <a
-                                    className={`nav-link ${activeSection === item.id ? "active" : ""}`}
+                                    className={`nav-link position-relative ${activeSection === item.id ? "active" : ""}`}
                                     href={`#${item.id}`}
                                 >
-                                    {item.label}
+                                    {activeSection === item.id && (
+                                        <motion.span
+                                            layoutId="activeNavPill"
+                                            className="nav-active-pill"
+                                            transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                                        />
+                                    )}
+                                    <span className="position-relative" style={{ zIndex: 1 }}>{item.label}</span>
                                 </a>
                             </li>
                         ))}

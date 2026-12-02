@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 
 const initialProjects = [
     {
@@ -82,11 +83,17 @@ function Projects() {
 
     return (
         <div id="projects" className="container py-5">
-            <div className="text-center">
+            <motion.div
+                className="text-center"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, ease: "easeOut" }}
+            >
                 <h1 className="fw-bolder text-60 mt-3">My <span className="text-sub">Projects</span></h1>
                 <div className="edu-title-line"></div>
                 <p className="opacity-75 mt-3 mb-0">Production web applications & client-side interfaces built with modern engineering practices.</p>
-            </div>
+            </motion.div>
 
             <div className="d-flex flex-wrap justify-content-center flex-wrap gap-2 gap-md-3 mt-4">
                 {categories.map((category) => (
@@ -107,40 +114,50 @@ function Projects() {
                         <p className="opacity-75 fs-5">No projects found in this category.</p>
                     </div>
                 ) : (
-                    filteredProjects.map((project) => (
-                        <div className="col-12 col-md-6 col-lg-4" key={project.id}>
-                            <div className="card project-card h-100">
-                                <img src={project.image} className="card-img-top" alt={project.title} />
-                                <div className="card-body d-flex flex-column">
-                                    <div className="d-flex gap-2 flex-wrap mb-2">
-                                        {project.badges.map((badge, idx) => (
-                                            <span key={idx} className="project-badge">{badge}</span>
-                                        ))}
-                                    </div>
-                                    <h4 className="fw-bold mt-1">{project.title}</h4>
-                                    <p className="card-text opacity-75 text-14 flex-grow-1">{project.description}</p>
-                                    {project.demoPill && (
-                                        <div className="my-2">
-                                            <span className="demo-pill">
-                                                <i className="fa-solid fa-bolt me-1 text-warning"></i>
-                                                {project.demoPill}
-                                            </span>
+                    <AnimatePresence mode="popLayout">
+                        {filteredProjects.map((project) => (
+                            <motion.div
+                                className="col-12 col-md-6 col-lg-4"
+                                key={project.id}
+                                layout
+                                initial={{ opacity: 0, scale: 0.96 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                exit={{ opacity: 0, scale: 0.96 }}
+                                transition={{ duration: 0.25, ease: "easeOut" }}
+                            >
+                                <div className="card project-card h-100">
+                                    <img src={project.image} className="card-img-top" alt={project.title} />
+                                    <div className="card-body d-flex flex-column">
+                                        <div className="d-flex gap-2 flex-wrap mb-2">
+                                            {project.badges.map((badge, idx) => (
+                                                <span key={idx} className="project-badge">{badge}</span>
+                                            ))}
                                         </div>
-                                    )}
-                                    <div className="border-top d-flex justify-content-between pt-3 mt-auto">
-                                        <a className="link-badge" href={project.githubUrl} target="_blank" rel="noreferrer">
-                                            <i className="fa-brands fa-github me-1"></i>Github
-                                        </a>
-                                        {project.liveDemoUrl && (
-                                            <a className="link-badge" href={project.liveDemoUrl} target="_blank" rel="noreferrer">
-                                                Live Demo<i className="fa-solid fa-arrow-up-right-from-square ms-1"></i>
-                                            </a>
+                                        <h4 className="fw-bold mt-1">{project.title}</h4>
+                                        <p className="card-text opacity-75 text-14 flex-grow-1">{project.description}</p>
+                                        {project.demoPill && (
+                                            <div className="my-2">
+                                                <span className="demo-pill">
+                                                    <i className="fa-solid fa-bolt me-1 text-warning"></i>
+                                                    {project.demoPill}
+                                                </span>
+                                            </div>
                                         )}
+                                        <div className="border-top d-flex justify-content-between pt-3 mt-auto">
+                                            <a className="link-badge" href={project.githubUrl} target="_blank" rel="noreferrer">
+                                                <i className="fa-brands fa-github me-1"></i>Github
+                                            </a>
+                                            {project.liveDemoUrl && (
+                                                <a className="link-badge" href={project.liveDemoUrl} target="_blank" rel="noreferrer">
+                                                    Live Demo<i className="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                                                </a>
+                                            )}
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-                    ))
+                            </motion.div>
+                        ))}
+                    </AnimatePresence>
                 )}
             </div>
         </div>

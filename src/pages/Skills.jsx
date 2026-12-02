@@ -1,73 +1,72 @@
+import { motion } from "motion/react";
+
+const skills = [
+    { name: "HTML", icon: "/skills/html5.svg", alt: "HTML logo" },
+    { name: "CSS", icon: "/skills/css3.svg", alt: "CSS logo" },
+    { name: "JavaScript", icon: "/skills/javascript.svg", alt: "JavaScript logo" },
+    { name: "Bootstrap", icon: "/skills/bootstrap.svg", alt: "Bootstrap logo" },
+    { name: "Tailwind CSS", icon: "/skills/tailwind.svg", alt: "Tailwind logo" },
+    { name: "React.js", icon: "/skills/react.svg", alt: "React.js logo" },
+    { name: "Node.js", icon: "/skills/nodejs.png", alt: "Node.js logo" },
+    { name: "Express.js", icon: "/skills/express.svg", alt: "Express.js logo" },
+    { name: "MongoDB", icon: "/skills/mongodb.svg", alt: "MongoDB logo" },
+    { name: "Git", icon: "/skills/git.svg", alt: "Git logo" },
+    { name: "GitHub", icon: "/skills/github.svg", alt: "GitHub logo" },
+    { name: "VS Code", icon: "/skills/vs.svg", alt: "VS Code logo" },
+    { name: "Postman", icon: "/skills/postman.svg", alt: "Postman logo" },
+    { name: "Render", icon: "/skills/render.svg", alt: "Render logo" },
+    { name: "REST APIs", icon: "/skills/restapi.svg", alt: "REST API logo" },
+];
+
+const containerVariants = {
+    hidden: {},
+    visible: {
+        transition: { staggerChildren: 0.04 },
+    },
+};
+
+const itemVariants = {
+    hidden: { opacity: 0, y: 16 },
+    visible: {
+        opacity: 1,
+        y: 0,
+        transition: { duration: 0.3, ease: "easeOut" },
+    },
+};
+
 function Skills() {
     return (
         <div id="skills" className="container py-5">
-            <div className="text-center">
+            <motion.div
+                className="text-center"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, ease: "easeOut" }}
+            >
                 <h1 className="fw-bolder text-60 mt-3">My <span className="text-sub">Skills</span></h1>
                 <div className="edu-title-line"></div>
                 <p className="mb-0 opacity-75 mt-3">Technologies and tools I use to build modern, scalable, and efficient applications.</p>
-            </div>
-            <div className="d-flex flex-wrap justify-content-center gap-3 mt-5">
-                <div className="skill-box">
-                    <img src="/skills/html5.svg" alt="HTML logo" />
-                    <p>HTML</p>
-                </div>
-                <div className="skill-box">
-                    <img src="/skills/css3.svg" alt="CSS logo" />
-                    <p>CSS</p>
-                </div>
-                <div className="skill-box">
-                    <img src="/skills/javascript.svg" alt="JavaScript logo" />
-                    <p>JavaScript</p>
-                </div>
-                <div className="skill-box">
-                    <img src="/skills/bootstrap.svg" alt="Bootstrap logo" />
-                    <p>Bootstrap</p>
-                </div>
-                <div className="skill-box">
-                    <img src="/skills/tailwind.svg" alt="Tailwind logo" />
-                    <p>Tailwind CSS</p>
-                </div>
-                <div className="skill-box">
-                    <img src="/skills/react.svg" alt="React.js logo" />
-                    <p>React.js</p>
-                </div>
-                <div className="skill-box">
-                    <img src="/skills/nodejs.png" alt="Node.js logo" />
-                    <p>Node.js</p>
-                </div>
-                <div className="skill-box">
-                    <img src="/skills/express.svg" alt="Express.js logo" />
-                    <p>Express.js</p>
-                </div>
-                <div className="skill-box">
-                    <img src="/skills/mongodb.svg" alt="MongoDB logo" />
-                    <p>MongoDB</p>
-                </div>
-                <div className="skill-box">
-                    <img src="/skills/git.svg" alt="Git logo" />
-                    <p>Git</p>
-                </div>
-                <div className="skill-box">
-                    <img src="/skills/github.svg" alt="GitHub logo" />
-                    <p>GitHub</p>
-                </div>
-                <div className="skill-box">
-                    <img src="/skills/vs.svg" alt="VS Code logo" />
-                    <p>VS Code</p>
-                </div>
-                <div className="skill-box">
-                    <img src="/skills/postman.svg" alt="Postman logo" />
-                    <p>Postman</p>
-                </div>
-                <div className="skill-box">
-                    <img src="/skills/render.svg" alt="Render logo" />
-                    <p>Render</p>
-                </div>
-                <div className="skill-box">
-                    <img src="/skills/restapi.svg" alt="REST API logo" />
-                    <p>REST APIs</p>
-                </div>
-            </div>
+            </motion.div>
+            <motion.div
+                className="d-flex flex-wrap justify-content-center gap-3 mt-5"
+                variants={containerVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.15 }}
+            >
+                {skills.map((skill) => (
+                    <motion.div
+                        key={skill.name}
+                        className="skill-box"
+                        variants={itemVariants}
+                        whileHover={{ y: -4 }}
+                    >
+                        <img src={skill.icon} alt={skill.alt} />
+                        <p>{skill.name}</p>
+                    </motion.div>
+                ))}
+            </motion.div>
         </div>
     )
 }
